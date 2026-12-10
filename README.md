@@ -1,7 +1,3 @@
-# BehaviorVision — mã nguồn nhóm (bản dọn từ `BehaviorVision_V11_1_OnDinh.rar`)
-
-Đây là **mã nguồn được giữ nguyên từ gói RAR của nhóm** để chia sẻ qua GitHub. Việc dọn dẹp loại bỏ môi trường cài đặt, video/cơ sở dữ liệu cục bộ và tài liệu phiên bản cũ; **không** lấy mã xử lý từ V11.10. Tên thư mục gốc là `BehaviorVision_V11_1_OnDinh`, nhưng một số file bên trong ghi nhãn các phiên bản mới hơn; nội dung được lấy **theo đúng file RAR**, không suy đoán phiên bản chỉ từ tên thư mục.
-
 ## Chức năng có trong mã nguồn
 
 - **Camera AI** (`/`): camera của máy chạy Flask, ghi hình và phân tích hành vi.
@@ -17,7 +13,7 @@
 
 - Windows 10/11; Python **3.12** hoặc **3.13** (script cài đặt hỗ trợ tự chọn).
 - Kết nối mạng để cài gói Python và dùng Gemini (nếu chọn Gemini).
-- Nếu muốn dùng **Local AI**: cài Ollama và tải `qwen3.5:4b`; chạy CPU có thể rất chậm. GPU/VRAM càng hạn chế thì khả năng xử lý video và thời gian phản hồi càng chịu ảnh hưởng.
+- Nếu muốn dùng **Local AI**: cài Ollama và tải `qwen3.5:4b`.
 - Có quyền truy cập camera của **máy đang chạy Flask** nếu dùng Camera AI.
 
 ## Chạy lần đầu bằng PowerShell
@@ -80,31 +76,6 @@
 Trong RAR của nhóm, `app.py` sử dụng `video_metric_history.py` nhưng file đó **không có trong RAR**. Gói sạch đã **bổ sung riêng module này** dựa vào API và bài kiểm thử có sẵn trong chính RAR để trang xem lịch sử hiệu năng có thể hoạt động. Đây là thay đổi chức năng duy nhất nhằm sửa phần thiếu của gói gốc; các file Python/JavaScript khác vẫn giữ nguyên nội dung.
 
 Đã chạy bộ kiểm thử tự động trên bản sạch: **179 đạt, 19 bỏ qua**. Một số kiểm thử tích hợp bị bỏ qua do giới hạn môi trường, nên vẫn cần chạy thử Gemini/Ollama/camera trên máy thành viên.
-
-## Thành viên khác cần tải những gì?
-
-**Được lưu trong repository:** file `.py`, `static/`, `templates/`, `tests/`, `requirements.txt`, `install_windows.bat`, `run_v11.bat`, `.env.example`, `.gitignore` và `README.md`.
-
-**Không lưu trên GitHub:** `.venv/`, `.env`, file video/ghi hình trong `uploads/`, cơ sở dữ liệu `*.sqlite3`, cache, log, kết quả thí nghiệm của từng máy và bộ model Ollama. Các tệp dữ liệu này phát sinh riêng sau khi chạy trên máy thành viên.
-
-Thư mục `uploads/` có `.gitkeep` để giữ cấu trúc; video thật phải được tải lên sau khi cài. Nếu cần demo với một bộ video dùng chung, nhóm hãy chia sẻ bộ video qua kênh riêng có quyền sử dụng phù hợp; không đưa dữ liệu riêng tư lên GitHub.
-
-**Lưu ý:** Truy cập web từ máy B vào website đang chạy trên máy A không có nghĩa AI hoặc CPU/GPU sẽ chạy trên B. Việc giám sát và xử lý trên server đo phần cứng của máy A.
-
-## Đóng góp và cập nhật repository
-
-Tạo nhánh riêng thay vì đẩy thẳng hoặc ghi đè `main`:
-
-```powershell
-git switch -c cleanup/source-tu-rar-v11-1
-git add -A
-git diff --cached --name-only
-git diff --cached --check
-git commit -m "Clean project source and update README"
-git push -u origin cleanup/source-tu-rar-v11-1
-```
-
-Tạo Pull Request để nhóm rà soát rồi mới merge. Trước khi commit, kiểm tra không có `.env`, `.venv`, video, SQLite. Nếu chúng **từng được commit trước đây**, `.gitignore` không xóa dấu vết khỏi lịch sử Git; cần xử lý riêng, đồng thời thay API key đã lộ.
 
 ## Lưu ý bảo mật và giới hạn
 
