@@ -1,0 +1,50 @@
+# Thong tin ca nhan va cau hinh may
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Moi truong va file sinh ra
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# CSDL / logs / file rieng sau khi chay
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+*.sqlite
+*.db
+*.db-*
+*.log
+*.tmp
+*.bak
+
+# Video, ban ghi, ket qua runtime
+uploads/*
+!uploads/.gitkeep
+evidence/*
+!evidence/.gitkeep
+reports/*
+!reports/.gitkeep
+models/
+recordings/
+
+# Khong commit goi nen / du lieu ca nhan
+*.rar
+*.zip

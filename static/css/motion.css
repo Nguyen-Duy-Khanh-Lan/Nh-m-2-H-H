@@ -1,0 +1,76 @@
+/* Behavior Vision V9.2 — Motion UI. Visual-only enhancements: no simulated progress or analysis. */
+:root{--motion-fast:170ms;--motion-medium:280ms;--motion-slow:560ms;--ease-out:cubic-bezier(.2,.7,.2,1)}
+
+/* Entrances are opt-in. Without JS/IntersectionObserver, all content stays visible. */
+.motion-ready [data-motion-reveal]:not(.motion-visible){opacity:0;transform:translateY(16px)}
+.motion-ready [data-motion-reveal]{transition:opacity var(--motion-slow) var(--ease-out),transform var(--motion-slow) var(--ease-out);transition-delay:var(--motion-delay,0ms)}
+.motion-ready [data-motion-reveal].motion-visible{opacity:1;transform:translateY(0)}
+
+/* Attractive but restrained page transitions and navigation. */
+.nav-link{position:relative;isolation:isolate;transition:background var(--motion-medium) ease,border-color var(--motion-medium) ease,color var(--motion-medium) ease,transform var(--motion-fast) ease}
+.nav-link:hover{transform:translateX(3px)}
+.nav-link.active::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid rgba(112,234,242,.22);box-shadow:inset 0 0 22px rgba(72,212,232,.07)}
+.topbar-tag{background:linear-gradient(115deg,rgba(14,39,58,.96),rgba(18,72,83,.75),rgba(14,39,58,.96));border-color:rgba(75,179,196,.42)}
+.topbar-link:hover{border-color:rgba(91,218,235,.68);color:#e6fdff}
+.logo-mark{transition:transform var(--motion-medium) var(--ease-out),box-shadow var(--motion-medium) ease}
+.brand:hover .logo-mark{transform:rotate(-6deg) scale(1.04);box-shadow:0 0 21px rgba(51,208,228,.22)}
+
+/* Lift uses transform and border only, avoiding heavy, constant repaint. */
+.panel,.insight-card,.stat,.history-item,.review-entry,.event-card,.btn{will-change:auto}
+.insight-card{transition:transform var(--motion-medium) var(--ease-out),border-color var(--motion-medium) ease,box-shadow var(--motion-medium) ease}
+.insight-card:hover{transform:translateY(-3px);border-color:rgba(78,157,186,.72);box-shadow:0 24px 54px rgba(0,0,0,.24)}
+.stat{transition:transform var(--motion-fast) var(--ease-out),border-color var(--motion-fast) ease}
+.stat:hover{transform:translateY(-2px);border-color:rgba(79,151,176,.58)}
+.btn{position:relative;overflow:hidden;transition:transform var(--motion-fast) var(--ease-out),filter var(--motion-fast) ease,border-color var(--motion-fast) ease}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(0) scale(.98)}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 26%,rgba(255,255,255,.16) 48%,transparent 67%);transform:translateX(-150%);pointer-events:none}
+.btn.primary:hover:not(:disabled)::after{transform:translateX(150%);transition:transform 550ms ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan-soft);outline-offset:3px}
+
+/* Camera: only signal an active stream if the real camera status says running. */
+.monitor-stage{transition:border-color var(--motion-medium) ease,box-shadow var(--motion-medium) ease}
+.monitor-stage.is-streaming{border-color:rgba(63,197,203,.65);box-shadow:inset 0 0 0 1px rgba(80,220,224,.13),0 0 30px rgba(34,147,158,.08)}
+.monitor-stage.is-streaming::after{content:"";position:absolute;top:0;left:-30%;width:160%;height:1px;background:linear-gradient(90deg,transparent,rgba(122,238,240,.23),transparent);box-shadow:0 0 10px rgba(90,211,220,.10);pointer-events:none;animation:camera-scan 8s linear infinite}
+.monitor-stage #camera-preview{transition:opacity var(--motion-medium) ease}
+#camera-state.active::before,#live-state.running::before{content:"";width:7px;height:7px;display:inline-block;margin-right:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(75,225,165,.45);animation:live-pulse 2.2s ease-out infinite;vertical-align:1px}
+
+/* API processing: determinate percentage is intentionally NOT shown. */
+.analysis-progress{margin-top:14px;padding:15px 16px;background:linear-gradient(145deg,rgba(11,42,59,.92),rgba(9,29,46,.92));border:1px solid rgba(56,137,159,.5);border-radius:16px;animation:slide-up var(--motion-medium) var(--ease-out) both}
+.analysis-progress[hidden]{display:none!important}
+.analysis-progress-top{display:flex;align-items:center;gap:10px;color:#eafaff;font-weight:700;font-size:12px;flex-wrap:wrap}
+.analysis-progress-top .processing-tag{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.4px;color:#b4edf2;background:rgba(27,92,108,.48);padding:5px 9px;border-radius:999px}
+.processing-spark{width:10px;height:10px;border-radius:50%;background:#51d8e5;box-shadow:0 0 0 0 rgba(81,216,229,.25);animation:live-pulse 2s ease-out infinite}
+.analysis-progress-track{height:5px;overflow:hidden;border-radius:999px;background:rgba(38,76,99,.68);margin:13px 0 8px}
+.analysis-progress-running{height:100%;width:35%;border-radius:999px;background:linear-gradient(90deg,transparent,#54ddeb,#8ef2f5,transparent);animation:pending-bar 1.8s ease-in-out infinite}
+.analysis-progress small{display:block;color:#8fbbcf;line-height:1.5}
+#analysis-state.queued,#analysis-state.analyzing{border-color:rgba(66,169,199,.7);box-shadow:0 0 0 2px rgba(60,171,197,.10)}
+#analysis-state.queued::before,#analysis-state.analyzing::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#77e7f0;animation:live-pulse 2s ease-out infinite}
+
+/* New AI entries animate once only (deduplicated in motion.js). */
+.motion-enter{animation:slide-up 340ms var(--ease-out) both}
+.review-entry.motion-enter,.history-item.motion-enter,.event-card.motion-enter{transform-origin:center top}
+.timeline-segment{transition:filter var(--motion-fast) ease,transform var(--motion-fast) ease;min-height:30px}
+.timeline-segment:hover{transform:translateY(-2px) scaleY(1.06)}
+.timeline-segment:focus-visible{outline:2px solid #d2faff;outline-offset:3px}
+.toast:not(.hidden){animation:toast-in 280ms var(--ease-out) both}
+.pill.priority,.pill.review{transition:border-color var(--motion-fast) ease,background var(--motion-fast) ease}
+
+/* Upload reaction; no background busy loop. */
+.premium-upload{transition:border-color var(--motion-medium) ease,background var(--motion-medium) ease,transform var(--motion-medium) var(--ease-out)}
+.premium-upload:hover,.premium-upload.dragover{transform:translateY(-2px)}
+.premium-upload.dragover{border-style:solid;box-shadow:0 0 0 4px rgba(55,205,224,.10)}
+
+@keyframes slide-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toast-in{from{opacity:0;transform:translate3d(20px,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes live-pulse{0%{box-shadow:0 0 0 0 rgba(75,225,165,.4)}60%,100%{box-shadow:0 0 0 8px rgba(75,225,165,0)}}
+@keyframes pending-bar{from{transform:translateX(-120%)}to{transform:translateX(360%)}}
+@keyframes camera-scan{from{top:0}to{top:100%}}
+
+/* Motion controls protect comfort and reduce GPU load on constrained laptops. */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:0.01ms!important}
+  .motion-ready [data-motion-reveal]:not(.motion-visible){opacity:1!important;transform:none!important}
+  .monitor-stage.is-streaming::after{display:none}
+}
+@media(max-width:860px){.nav-link:hover,.insight-card:hover,.stat:hover{transform:none}}

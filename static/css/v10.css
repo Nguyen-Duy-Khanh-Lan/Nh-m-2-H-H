@@ -1,0 +1,29 @@
+/* V10.0 per-function dual AI controls */
+.v10-engine-panel,.v10-comparison { margin:16px 0; padding:16px; border-radius:16px; border:1px solid rgba(66,182,207,.32); background:linear-gradient(120deg,rgba(23,71,91,.5),rgba(15,33,52,.7)); display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.v10-engine-panel>div { flex:1; min-width:180px; display:grid; gap:5px; }
+.v10-engine-panel strong,.v10-comparison h3 { color:#e8faff; }
+.v10-engine-panel small,.v10-engine-health { font-size:12px; color:#9bc5d5; }
+.engine-select { color:#dcf9ff; background:#0b293b; border:1px solid rgba(74,196,215,.5); border-radius:10px; padding:9px 11px; max-width:100%; min-width:145px; font:inherit; cursor:pointer; }
+.engine-select:focus-visible {outline:2px solid #68dae9;outline-offset:2px}
+.v10-inline-select { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:12px 0; color:#b6d3df; font-size:13px; }
+.v10-comparison { display:block; }
+.v10-comparison[hidden],.v10-engine-panel[hidden] {display:none!important}
+.v10-comparison h3 {margin:6px 0 12px}
+.v10-compare-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.v10-compare-card {background:#0d2b3e;border:1px solid rgba(90,175,203,.25);border-radius:12px;padding:12px;min-width:0}
+.v10-compare-card strong {display:block;color:#90e6ed;margin-bottom:9px}
+.v10-compare-card p {font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.v10-ai-chip {color:#9de5ed;font-size:12px;border:1px solid #28576b;border-radius:10px;padding:3px 8px}
+.deep-review .engine-select {margin-right:8px;font-size:12px;padding:6px}
+@media(max-width:700px){.v10-compare-grid{grid-template-columns:1fr}.v10-engine-panel{align-items:stretch}.v10-engine-panel>select{width:100%}}
+@media(prefers-reduced-motion:reduce){.v10-engine-panel,.v10-comparison{animation:none!important;transition:none!important}}
+
+.v10-event-brief {border-top:1px solid rgba(90,175,203,.2);margin-top:10px;padding-top:8px;display:grid;gap:6px;font-size:12px;color:#bad7df;max-height:190px;overflow:auto}
+.v10-event-brief small{color:#7cc5d0}
+
+/* V10: five fixed event groups, descriptions and evidence remain unchanged. */
+.fixed-labels{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 7px}
+.fixed-label{display:inline-flex;align-items:center;max-width:100%;border:1px solid rgba(60,157,169,.28);border-radius:9px;padding:4px 9px;font-size:12px;font-weight:650;color:#1a6875;background:rgba(48,184,195,.09)}
+.fixed-label.expression{color:#7056a7;border-color:rgba(127,101,179,.28);background:rgba(143,122,201,.09)}
+body[data-ui-theme="dark"] .fixed-label{color:#90e8eb;background:rgba(48,184,195,.14)}
+body[data-ui-theme="dark"] .fixed-label.expression{color:#dbc6ff;background:rgba(143,122,201,.14)}

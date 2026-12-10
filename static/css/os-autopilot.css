@@ -1,0 +1,17 @@
+/* V11.2: compact OS Autopilot control; compatible with light/dark themes. */
+.bv-auto-card{margin:12px 0 14px;padding:14px 17px;background:var(--panel,#fff);border:1px solid var(--line,#c6dae5);border-radius:16px;color:var(--text,#173e50)}
+.bv-auto-head,.bv-auto-title,.bv-auto-switch{display:flex;align-items:center;gap:12px}
+.bv-auto-head{justify-content:space-between;flex-wrap:wrap}
+.bv-auto-title strong{font-size:16px;letter-spacing:-.2px}
+.bv-auto-title small{display:block;margin-top:4px;font-size:12px;color:var(--muted,#58788c);line-height:1.4}
+.bv-auto-glyph{display:grid;place-items:center;height:36px;width:36px;border-radius:11px;background:rgba(17,161,177,.13);color:var(--cyan,#078da3);font-size:23px}
+.bv-auto-switch{cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.08em;position:relative}
+.bv-auto-switch input{position:absolute;opacity:0;width:50px;height:27px;right:0;cursor:pointer}
+.bv-auto-track{display:block;position:relative;height:27px;width:50px;flex:none;border-radius:20px;background:#819eac;transition:background .18s}
+.bv-auto-track:after{content:"";position:absolute;left:4px;top:4px;height:19px;width:19px;border-radius:50%;background:white;box-shadow:0 1px 4px #4665;transition:transform .18s}
+.bv-auto-switch input:checked+.bv-auto-track{background:#0b9aa7}
+.bv-auto-switch input:checked+.bv-auto-track:after{transform:translateX(23px)}
+.bv-auto-switch input:focus-visible+.bv-auto-track{outline:3px solid #08b5b6;outline-offset:3px}
+.bv-auto-switch input:disabled+.bv-auto-track{opacity:.45;cursor:wait}
+@media(max-width:680px){.bv-auto-card{padding:12px}.bv-auto-switch{margin-left:auto}}
+.bv-auto-task-note{margin:9px 0;padding:10px 12px;background:rgba(9,156,178,.085);color:var(--text,#23485d);border:1px solid rgba(11,159,184,.28);border-radius:11px;font-size:12px;line-height:1.55}

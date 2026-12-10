@@ -1,0 +1,240 @@
+{% extends 'base.html' %}{% block content %}
+<div class="os-page os-focus os-compact-lab">
+  <div class="os-head">
+    <div>
+      <h1>Phòng thí nghiệm hiệu năng</h1>
+      <p>Đo hiệu năng mới trên video đã lưu.</p>
+    </div>
+    <a class="btn secondary" href="/dashboard">Theo dõi hệ thống</a>
+  </div>
+
+  <div class="os-journey" aria-label="Quy trình thí nghiệm">
+    <span><b>1</b> Mục tiêu</span>
+    <span><b>2</b> Thiết lập</span>
+    <span><b>3</b> Chạy</span>
+    <span><b>4</b> Kết quả</span>
+  </div>
+
+  <div class="os-split">
+    <section class="panel os-setup">
+      <form id="os-form">
+        <div class="os-experiment-guide" aria-labelledby="os-guide-title">
+          <h2 id="os-guide-title">1. Bạn muốn kiểm tra điều gì?</h2>
+          <label for="os-study-mode">Mục tiêu thí nghiệm</label>
+          <select id="os-study-mode">
+            <option value="workers">Số worker có giảm thời gian chờ không?</option>
+            <option value="engines">Gemini và Ollama khác nhau thế nào?</option>
+            <option value="inputs">Video ngắn và dài ảnh hưởng thế nào?</option>
+          </select>
+          <p id="os-study-hint" class="os-note os-hidden-note" role="status"></p>
+        </div>
+
+        <div class="os-mode-switch" role="group" aria-label="Chế độ thí nghiệm">
+          <button id="os-mode-compare" type="button" class="os-mode-active" aria-pressed="true">So sánh A/B</button>
+          <button id="os-mode-quick" type="button" aria-pressed="false">Đo nhanh 1 lượt</button>
+        </div>
+
+        <h2>2. Thiết lập phép thử</h2>
+        <div id="os-ab-fields" class="os-ab-fields">
+          <div class="os-ab-cards">
+            <div class="os-ab-card">
+              <div class="os-ab-card-head"><b>Cấu hình A</b><span id="os-a-status" class="os-pill">Chưa chạy</span></div>
+              <strong id="os-a-name">Gemini · 1 worker</strong>
+              <p id="os-a-description" class="os-note">FIFO · cùng bộ video</p>
+            </div>
+            <div class="os-ab-card">
+              <div class="os-ab-card-head"><b>Cấu hình B</b><span id="os-b-status" class="os-pill">Chưa chạy</span></div>
+              <strong id="os-b-name">Gemini · 2 workers</strong>
+              <p id="os-b-description" class="os-note">FIFO · cùng bộ video</p>
+            </div>
+          </div>
+          <p class="os-note os-hidden-note" id="os-ab-video-hint">Chọn ít nhất hai video. Cấu hình A và B sử dụng chính xác cùng bộ video.</p>
+        </div>
+
+        <div id="os-quick-fields" hidden>
+          <div class="os-field">
+            <label for="os-provider">Bộ máy AI</label>
+            <select id="os-provider">
+              <option value="ollama">Ollama (chạy tại máy)</option>
+              <option value="gemini">Gemini (qua Internet)</option>
+            </select>
+          </div>
+          <div class="os-field">
+            <label for="os-workers">Số worker</label>
+            <select id="os-workers">
+              <option value="1">1 worker</option>
+              <option value="2">2 workers</option>
+              <option value="3">3 workers</option>
+            </select>
+          </div>
+          <details class="os-advanced" id="os-advanced-scheduler">
+            <summary>Tùy chọn lập lịch <span id="os-policy-badge">FIFO</span></summary>
+            <div class="os-field">
+              <label for="os-policy">Chính sách hàng đợi</label>
+              <select id="os-policy">
+                <option value="fifo">FIFO — Đến trước, xử lý trước</option>
+                <option value="priority">Priority — Theo mức ưu tiên</option>
+                <option value="sjf">SJF — Theo thời lượng (ước lượng)</option>
+              </select>
+            </div>
+            <p class="os-note os-hidden-note">Đây là lập lịch tác vụ trong ứng dụng, không thay đổi bộ lập lịch CPU Windows.</p>
+          </details>
+          <p class="os-note os-hidden-note" id="os-provider-hint"></p>
+        </div>
+
+        <div id="os-video-picker">
+          <div class="os-video-head">
+            <label>Video đã tải lên (tối đa 6)</label>
+            <button type="button" id="os-reload-videos" class="btn secondary os-mini">Làm mới</button>
+          </div>
+          <div id="os-videos" class="os-video-list" aria-live="polite">Đang tải video...</div>
+        </div>
+
+        <div id="os-duration-picker" class="os-duration-picker" hidden>
+          <div class="os-field">
+            <label for="os-video-short">Video A · ngắn hơn</label>
+            <select id="os-video-short"><option value="">Chọn video ngắn</option></select>
+          </div>
+          <div class="os-field">
+            <label for="os-video-long">Video B · dài hơn</label>
+            <select id="os-video-long"><option value="">Chọn video dài</option></select>
+          </div>
+          <p class="os-note os-hidden-note">Nên chọn hai video có độ phân giải, FPS và nội dung tương tự để hạn chế yếu tố gây nhiễu.</p>
+        </div>
+
+        <details id="os-repeat-box" class="os-advanced os-lab-repeat-advanced">
+          <summary>Lặp lại phép đo (tùy chọn)</summary>
+          <div class="os-field">
+            <label for="os-repeats">Số lần đo cho mỗi cấu hình</label>
+            <select id="os-repeats">
+              <option value="1">1 lần A + 1 lần B</option>
+              <option value="3">3 lần A + 3 lần B (so sánh trung vị)</option>
+            </select>
+          </div>
+        </details>
+
+        <p id="os-run-estimate" class="os-run-estimate compact" hidden></p>
+
+        <button type="submit" id="os-batch-start" class="btn primary os-run-btn" aria-label="Chạy so sánh A/B: AI xử lý lại video và đo tài nguyên mới">Chạy so sánh A/B</button>
+        <button type="submit" id="os-start" class="btn primary os-run-btn" aria-label="Đo nhanh: AI xử lý lại video và tạo số đo mới" hidden>Đo nhanh 1 lượt</button>
+        <p id="os-message" class="os-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div class="os-results-column">
+      <section class="panel os-progress-panel">
+        <div class="os-current-head">
+          <div>
+            <h2>3. Theo dõi thí nghiệm</h2>
+            <p id="os-batch-caption">Chưa bắt đầu.</p>
+          </div>
+          <span id="os-batch-status" class="os-pill">Sẵn sàng</span>
+        </div>
+        <progress id="os-batch-progress" max="2" value="0" aria-label="Tiến độ phép thử A/B"></progress>
+        <div id="os-batch-steps" class="os-steps-mini"><span>A · Chưa chạy</span><span>B · Chưa chạy</span></div>
+        <button type="button" class="btn secondary os-mini" id="os-batch-cancel" hidden>Dừng sau lượt hiện tại</button>
+      </section>
+
+      <section class="panel os-current">
+        <h2 class="os-result-heading">4. Kết quả và so sánh</h2>
+        <div id="os-batch-comparison" class="os-batch-comparison" hidden></div>
+
+        <div class="os-current-head">
+          <div>
+            <p id="os-run-title">Chưa chọn thí nghiệm</p>
+            <p id="os-run-subtitle" class="os-run-context">Chọn video và chạy hoặc mở một lần chạy đã lưu.</p>
+          </div>
+          <span id="os-run-status" class="os-pill">Chưa có</span>
+        </div>
+
+        <div class="os-run-overview" id="os-run-overview" hidden>
+          <div><span>Thời gian hoàn tất cả lượt</span><strong id="os-run-elapsed">—</strong></div>
+        </div>
+
+        <div class="os-kpis" aria-label="Các chỉ số từ số đo thực">
+          <div><span>CPU toàn máy TB</span><strong id="os-cpu-avg">—</strong></div>
+          <div><span>RAM Flask cao nhất</span><strong id="os-flask-peak">—</strong></div>
+          <div><span>RAM Ollama cao nhất</span><strong id="os-ollama-peak">—</strong></div>
+          <div><span>VRAM GPU cao nhất</span><strong id="os-vram-peak">—</strong></div>
+          <div><span>Chờ hàng đợi TB</span><strong id="os-wait-avg">—</strong></div>
+          <div><span>Xử lý TB / tác vụ</span><strong id="os-processing-avg">—</strong></div>
+        </div>
+
+        <div class="os-chart-wrap">
+          <div class="os-chart-head"><h3>Tài nguyên thay đổi theo thời gian</h3><span id="os-samples-count">Chưa đo</span></div>
+          <div class="os-chart-controls">
+            <label for="os-chart-mode">Chọn chỉ số</label>
+            <select id="os-chart-mode">
+              <option value="cpu_machine">CPU toàn máy (%)</option>
+              <option value="cpu_flask">CPU Flask (% theo một lõi)</option>
+              <option value="cpu_ollama">CPU Ollama (% theo một lõi)</option>
+              <option value="ram_flask">RAM Flask (MB)</option>
+              <option value="ram_ollama">RAM Ollama (MB)</option>
+              <option value="gpu">GPU toàn máy (%)</option>
+              <option value="vram">VRAM toàn GPU (MB)</option>
+            </select>
+          </div>
+          <svg id="os-chart" viewBox="0 0 640 190" role="img" aria-label="Một chỉ số tài nguyên đo thực theo thời gian" preserveAspectRatio="none">
+            <g stroke="#29445a" stroke-width="1"><line x1="35" y1="16" x2="622" y2="16"/><line x1="35" y1="92" x2="622" y2="92"/><line x1="35" y1="168" x2="622" y2="168"/></g>
+            <g fill="#9db9c9" font-size="11"><text id="os-ymax" x="5" y="20">100</text><text id="os-ymid" x="10" y="96">50</text><text id="os-ymin" x="15" y="171">0</text></g>
+            <polyline id="os-line-cpu" points="" fill="none" stroke="#53dbe8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="os-chart-ticks"><span id="os-chart-start">0 giây</span><span id="os-chart-end">—</span></div>
+          <p id="os-chart-explanation" class="os-note os-hidden-note"></p>
+          <p id="os-chart-empty" class="os-note">Chưa có đủ mẫu đo thật để vẽ biểu đồ.</p>
+        </div>
+
+        <div class="os-action-row">
+          <a id="os-export-samples" class="btn secondary" hidden>Tải CSV tài nguyên</a>
+          <a id="os-export-jobs" class="btn secondary" hidden>Tải CSV thời gian video</a>
+        </div>
+
+        <details class="os-technical os-compact-details">
+          <summary>Chi tiết dữ liệu & xuất thêm</summary>
+          <p id="os-host-specs" class="os-note"></p>
+          <p><a id="os-export" class="btn secondary" hidden>Tải CSV tổng kết</a></p>
+          <div class="os-secondary-metrics">
+            <div><span>CPU Flask TB (% theo lõi)</span><strong id="os-flask-cpu">—</strong></div>
+            <div><span>CPU Ollama TB (% theo lõi)</span><strong id="os-ollama-cpu">—</strong></div>
+            <div><span>Khung hình ghi Camera (mẫu cuối)</span><strong id="os-camera-frames">—</strong></div>
+            <div><span>FPS ghi Camera quan sát</span><strong id="os-camera-fps">—</strong></div>
+            <div><span>Network toàn máy (Δ gửi)</span><strong id="os-net-delta">—</strong></div>
+            <div><span>Disk ghi của Flask (Δ)</span><strong id="os-write-delta">—</strong></div>
+            <div><span>PID Flask</span><strong id="os-flask-pid">—</strong></div>
+            <div><span>Luồng Flask (mẫu cuối)</span><strong id="os-flask-threads">—</strong></div>
+            <div><span>CPU User Time (Δ)</span><strong id="os-user-delta">—</strong></div>
+            <div><span>CPU Kernel Time (Δ)</span><strong id="os-kernel-delta">—</strong></div>
+            <div><span>Context switches tự nguyện (Δ)</span><strong id="os-ctx-vol">—</strong></div>
+            <div><span>Context switches không tự nguyện (Δ)</span><strong id="os-ctx-invol">—</strong></div>
+            <div><span>Page faults (Δ nếu OS hỗ trợ)</span><strong id="os-pagefaults">—</strong></div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <details class="panel os-history os-toggle-section" id="os-history-section">
+    <summary>Lịch sử lần đo <span id="os-runs-count" class="os-toggle-count">0 phiên</span></summary>
+    <div class="os-history-body">
+      <div class="os-history-tools"><button type="button" id="os-refresh" class="btn secondary">Cập nhật</button><span class="os-note">Chỉ xem số liệu đã lưu, không chạy lại AI.</span></div>
+      <div id="os-runs" class="os-table-scroll">Chưa có số liệu thực nghiệm.</div>
+      <div id="os-compare" class="os-compare" hidden></div>
+    </div>
+  </details>
+
+  <details class="panel os-tasks os-toggle-section" id="os-task-section">
+    <summary>Thông tin xử lý video</summary>
+    <div id="os-jobs" class="os-table-scroll">Chưa có tác vụ được chọn.</div>
+    <details class="os-trace"><summary>Nhật ký xử lý</summary><div id="os-markers">Chưa có dữ liệu.</div></details>
+  </details>
+
+  <details class="panel os-method os-toggle-section">
+    <summary>Giải thích & giới hạn</summary>
+    <div class="os-method-body">
+      <p><strong>Flask:</strong> tiến trình web. <strong>Ollama:</strong> tiến trình AI cục bộ. CPU/RAM toàn máy và GPU/VRAM toàn GPU có thể bao gồm ứng dụng khác.</p>
+      <p><strong>Worker/FIFO/Priority/SJF:</strong> là lập lịch trong ứng dụng, không thay đổi lịch CPU của Windows.</p>
+      <p><strong>Đo tài nguyên:</strong> số liệu được lấy mẫu định kỳ. Không có dữ liệu sẽ hiển thị “—”.</p>
+    </div>
+  </details>
+</div>
+{% endblock %}

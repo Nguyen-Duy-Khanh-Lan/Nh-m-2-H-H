@@ -1,0 +1,80 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading compact-title"><h1>Camera AI</h1></div>
+<div class="camera-grid">
+  <section class="panel stage-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Khung hình trực tiếp</h2>
+      </div>
+      <span id="camera-state" class="pill">Đã tắt</span>
+    </div>
+
+    <div class="camera-box monitor-stage" id="camera-box">
+      <div id="camera-placeholder" class="camera-placeholder">
+        <div class="camera-placeholder-icon">◉</div>
+        <strong>Camera chưa được bật</strong>
+      </div>
+      <img id="camera-preview" class="hidden" alt="Luồng hình ảnh từ camera, chưa qua Gemini"/>
+      <div class="stage-corners" aria-hidden="true"></div>
+    </div>
+
+    {% include 'autopilot_panel.html' %}
+
+    <div class="v10-engine-panel" id="camera-ai-panel">
+      <div><strong>Bộ máy AI</strong></div>
+      <select id="camera-engine" class="engine-select" aria-label="Chọn AI cho Camera">
+        <option value="ollama">Local AI · Qwen3-VL (Ollama)</option>
+        <option value="gemini">Gemini API</option>
+      </select>
+      <span class="v10-engine-health" id="camera-engine-health">Đang kiểm tra Local AI…</span>
+    </div>
+    <div class="camera-toolbar command-toolbar">
+      <div class="action-bar">
+        <button class="btn primary" id="camera-toggle">Bật camera</button>
+        <button class="btn secondary" id="live-start">Bắt đầu phiên</button>
+        <button class="btn danger" id="live-stop" disabled>Dừng & lưu video</button>
+      </div>
+      <span class="subtle" id="camera-subtitle">Đang chờ camera</span>
+    </div>
+
+    <div id="camera-dispatch-banner" class="bv-auto-task-note" hidden></div>
+    <div class="recording-status" aria-live="polite">
+      <span class="record-dot" id="record-dot"></span><span class="pill" id="live-state">Chưa bắt đầu</span>
+      <div><strong id="record-state">Chưa ghi hình</strong><div class="subtle" id="record-detail">Ghi video khi bắt đầu phiên.</div></div>
+      <a href="/history" id="record-history" class="btn secondary hidden">Xem video đã lưu ↗</a>
+    </div>
+    <div class="stats three mission-stats">
+      <div class="stat accent-cyan"><span>Đã ghi nhận</span><strong id="live-count">0</strong><small>sự kiện AI</small></div>
+      <div class="stat accent-amber"><span>Cần xem lại</span><strong id="live-review">0</strong><small>cảnh báo tham khảo</small></div>
+      <div class="stat accent-violet"><span>Yêu cầu AI</span><strong id="live-requests">0</strong><small>trong phiên</small></div>
+    </div>
+
+  </section>
+
+  <section class="panel feed-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Phân tích & cảnh báo</h2>
+      </div>
+
+    </div>
+
+    <div class="analysis-summary hero-summary" id="live-summary">Chưa có kết quả.</div>
+
+    <div class="section-title-row"><h3>Phân nhóm hành vi</h3><span class="subtle" id="live-updated">—</span></div>
+    <div class="category-bars" id="live-categories"><div class="empty-state">Chưa có dữ liệu.</div></div>
+
+    <div class="section-title-row"><h3>Sự kiện gần đây</h3></div>
+    <div class="events-list event-feed" id="live-events"><div class="empty-state">Chưa có sự kiện nào được ghi nhận.</div></div>
+
+    <div class="assistant-panel ai-query-panel">
+      <h3>Hỏi về phiên camera</h3>
+      <label class="v10-inline-select">Trả lời bằng
+        <select id="live-ask-engine" class="engine-select" aria-label="AI trả lời hỏi đáp Camera"><option value="ollama">Ollama Local</option><option value="gemini">Gemini API</option></select>
+      </label>
+      <div class="chat-form"><input id="live-question" maxlength="700" placeholder="Đặt câu hỏi về phiên camera..."/><button class="btn secondary" id="live-ask">Hỏi AI</button></div>
+      <div id="live-answer" class="answer-box hidden"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}

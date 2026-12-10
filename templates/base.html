@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% if active=='oslab' %}Phòng thí nghiệm hiệu năng{% else %}{{ title }}{% endif %} | Behavior Vision V11.9</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=11.9.0"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/motion.css') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/v10.css') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/compact-v10.css') }}"/>
+  {% if active=='oslab' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/os-lab.css') }}?v=11.8.0"/>{% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bright-v10.css') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/os-autopilot.css') }}?v=11.2.0"/>
+  {% if active=='dashboard' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/monitor-v11-5.css') }}?v=11.9.0"/>{% endif %}
+</head>
+<body data-page="{{active}}" data-ui-theme="bright">
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo-mark">
+        <svg width="28" height="28" viewBox="0 0 27 27" fill="none" aria-hidden="true">
+          <path d="M3 14c6-12 15-12 21 0-6 12-15 12-21 0Z" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="13.5" cy="14" r="4.2" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <strong>BEHAVIOR<span>VISION</span></strong>
+        
+      </div>
+    </div>
+
+    <div class="nav-title">CHỨC NĂNG</div>
+    <nav aria-label="Điều hướng chính" class="nav-group">
+      <a class="nav-link {% if active=='camera' %}active{% endif %}" href="/"><span class="nav-symbol">◉</span><span><strong>Camera AI</strong></span></a>
+      <a class="nav-link {% if active=='analyze' %}active{% endif %}" href="/analyze"><span class="nav-symbol">▷</span><span><strong>Phân tích video</strong></span></a>
+      <a class="nav-link {% if active=='history' %}active{% endif %}" href="/history"><span class="nav-symbol">▤</span><span><strong>Lịch sử & Báo cáo</strong></span></a>
+
+    </nav>
+
+    <div class="nav-title">NÂNG CAO</div>
+    <nav class="nav-group">
+      <a class="nav-link {% if active=='dashboard' %}active{% endif %}" href="/dashboard"><span class="nav-symbol">▦</span><span><strong>System Monitor</strong></span></a>
+    <a class="nav-link {% if active=='oslab' %}active{% endif %}" href="/os-lab"><span class="nav-symbol">◈</span><span><strong>Phòng thí nghiệm hiệu năng</strong></span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="provider-panel" id="provider-panel">
+        <span class="status-dot" id="sidebar-api-dot"></span>
+        <div>
+          <strong>DUAL AI ENGINE</strong>
+          <div id="sidebar-api-state">Đang kiểm tra...</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu" aria-label="Mở menu" class="mobile-menu">☰</button>
+        <div>
+          <strong>{% if active=='oslab' %}Phòng thí nghiệm hiệu năng{% else %}{{title}}{% endif %}</strong>
+        </div>
+      </div>
+      <button type="button" id="bv-theme-toggle" class="bv-theme-toggle" aria-label="Chuyển giao diện tối" title="Đổi giao diện sáng/tối">☾ <span>Chế độ tối</span></button>
+    </header>
+    <main class="main-content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+<div role="status" aria-live="polite" id="toast" class="toast hidden"></div>
+<script src="{{ url_for('static',filename='js/bright-v10.js') }}" defer></script>
+<script src="{{ url_for('static',filename='js/app.js') }}?v=11.9.0" defer></script>
+<script src="{{ url_for('static',filename='js/motion.js') }}" defer></script>
+<script src="{{ url_for('static',filename='js/v94.js') }}?v=11.9.0" defer></script>
+<script src="{{ url_for('static',filename='js/v10.js') }}?v=11.1.0" defer></script>
+<script src="{{ url_for('static',filename='js/os-autopilot.js') }}?v=11.2.0" defer></script>
+<script src="{{ url_for('static',filename='js/compact-v10.js') }}" defer></script>
+{% if active=='dashboard' %}<script src="{{ url_for('static',filename='js/monitor-v11-5.js') }}?v=11.5.0" defer></script><script src="{{ url_for('static',filename='js/video-metric-history.js') }}?v=11.9.0" defer></script>{% endif %}
+{% if active=='oslab' %}<script src="{{ url_for('static',filename='js/os-lab.js') }}?v=11.8.0" defer></script>{% endif %}
+</body>
+</html>

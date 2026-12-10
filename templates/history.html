@@ -1,0 +1,72 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading compact-title"><h1>Lịch sử & Báo cáo</h1><button class="btn secondary" id="history-refresh">Làm mới</button></div>
+<div class="history-grid premium-history history-collapsed" id="history-grid">
+  <details class="panel history-list-panel" id="history-sessions-list">
+    <summary class="history-list-summary"><span>Danh sách phiên</span><span class="history-list-count"><span class="pill" id="history-total">0 phiên</span><span aria-hidden="true" class="history-expand-icon">⌄</span></span></summary>
+    <div class="history-list" id="history-list"><div class="empty-state">Đang tải danh sách...</div></div>
+  </details>
+
+  <section class="panel history-detail-panel sticky-panel" id="history-detail-panel" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Chi tiết phiên & Timeline</h2>
+      </div>
+      <div class="action-bar">
+        <a id="history-export" class="btn secondary hidden" href="#">Xuất JSON</a>
+        <a id="history-csv" class="btn secondary hidden" href="#">Xuất CSV</a>
+        <button class="btn danger hidden" id="history-delete">Xóa</button>
+      </div>
+    </div>
+    <div id="history-detail" class="empty-state large-empty">Chọn một phiên để xem video và kết quả.</div>
+  </section>
+</div>
+
+<div class="compact-tools" aria-label="Công cụ chi tiết">
+  <details class="compact-details" id="compact-analytics"><summary>Thống kê hành vi</summary>
+<section class="panel v94-analytics" id="v94-analytics">
+  <div class="panel-head">
+    <div><h2>Thống kê hành vi</h2></div>
+    <button class="btn secondary" id="v94-analytics-refresh" type="button">Cập nhật thống kê</button>
+  </div>
+  <div class="v94-metrics">
+    <div class="v94-metric"><span>Phiên gần đây (tối đa 500)</span><strong id="v94-session-count">—</strong></div>
+    <div class="v94-metric"><span>Sự kiện AI</span><strong id="v94-event-count">—</strong></div>
+    <div class="v94-metric"><span>Cần xem lại</span><strong id="v94-risk-count">—</strong></div>
+    <div class="v94-metric"><span>Video camera lưu</span><strong id="v94-recorded-count">—</strong></div>
+  </div>
+  <div class="v94-analytics-grid">
+    <div><h3>5 nhóm hành vi</h3><div id="v94-category-bars" class="v94-bars"><div class="empty-state">Đang tải thống kê...</div></div><small id="v94-legacy-count" class="subtle"></small></div>
+  </div>
+</section>
+
+  </details>
+  <details class="compact-details" id="compact-review"><summary>Cảnh báo & bằng chứng</summary>
+<section class="review-center panel" id="review-center">
+  <div class="panel-head">
+    <div><h2>Cảnh báo & bằng chứng</h2></div>
+    <div class="action-bar">
+      <a class="btn secondary" href="/api/review/events.csv">Xuất cảnh báo CSV</a>
+      <button class="btn secondary" id="review-refresh">Cập nhật</button>
+    </div>
+  </div>
+  <div class="stats review-stats">
+    <div class="stat accent-amber"><span>Cần xem lại</span><strong id="review-pending">—</strong><small>chưa được người dùng kiểm tra</small></div>
+    <div class="stat accent-cyan"><span>Đã xem</span><strong id="review-reviewed">—</strong><small>không đồng nghĩa kết quả chính xác</small></div>
+    <div class="stat accent-violet"><span>Ưu tiên</span><strong id="review-priority">—</strong><small>do Gemini đề xuất</small></div>
+  </div>
+  <div class="review-controls">
+    <label class="filter-label" for="review-filter">Lọc sự kiện</label>
+    <select id="review-filter" class="review-select">
+      <option value="pending">Chưa xem</option>
+      <option value="all">Tất cả</option>
+      <option value="priority">Ưu tiên</option>
+      <option value="reviewed">Đã xem</option>
+    </select>
+    <span class="subtle" id="review-updated" role="status" aria-live="polite"></span>
+  </div>
+  <div id="review-feed" class="review-feed" aria-live="polite"><div class="empty-state">Đang đọc những sự kiện có bằng chứng đã lưu.</div></div>
+</section>
+
+  </details>
+</div>
+{% endblock %}

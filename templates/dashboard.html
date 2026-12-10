@@ -1,0 +1,101 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading compact-title v115-title">
+  <div><h1>System Monitor</h1><p>Theo dõi tải của máy tính và ứng dụng BehaviorVision theo thời gian thực.</p></div>
+  <span class="v115-connection" id="v115-connection"><i class="v115-status-dot"></i><span id="v114-last-updated">Đang lấy số liệu thật…</span></span>
+</div>
+
+<div class="v115-kpis">
+  <article class="v115-kpi v115-cpu"><div class="v115-kpi-head"><span>CPU toàn máy</span><span class="v115-kpi-icon">CPU</span></div><strong id="cpu">—</strong><div class="v115-meter"><span id="cpu-meter-fill"></span></div><small id="v115-cpu-sub">Đang lấy mẫu trong nền</small></article>
+  <article class="v115-kpi v115-ram"><div class="v115-kpi-head"><span>RAM hệ thống</span><span class="v115-kpi-icon">RAM</span></div><strong id="ram">—</strong><div class="v115-meter"><span id="ram-meter-fill"></span></div><small id="v115-ram-sub">Dung lượng sử dụng / tổng</small></article>
+  <article class="v115-kpi v115-gpu"><div class="v115-kpi-head"><span>GPU NVIDIA</span><span class="v115-kpi-icon">GPU</span></div><strong id="gpu-inline-live">—</strong><div class="v115-meter"><span id="v115-gpu-fill"></span></div><small>GPU toàn máy · cần NVIDIA-SMI</small></article>
+  <article class="v115-kpi v115-vram"><div class="v115-kpi-head"><span>Bộ nhớ GPU (VRAM)</span><span class="v115-kpi-icon">VRAM</span></div><strong id="vram-inline-live">—</strong><div class="v115-meter"><span id="v115-vram-fill"></span></div><small>VRAM toàn máy, không riêng Ollama</small></article>
+</div>
+
+{% include 'autopilot_panel.html' %}
+
+<div class="v115-layout">
+  <section class="panel v115-chart-panel">
+    <div class="panel-head v115-flex-head"><div><h2>Biến động tài nguyên</h2><p class="v115-help">Lấy mẫu thực tế trong nền · Không sử dụng dữ liệu từ phòng thí nghiệm</p></div><div class="v115-range" aria-label="Khoảng thời gian biểu đồ"><button type="button" class="active" data-monitor-range="60">60 giây</button><button type="button" data-monitor-range="120">120 giây</button></div></div>
+    <div class="v115-chart-legend"><span><i class="v115-dot cpu"></i>CPU hệ thống</span><span><i class="v115-dot ram"></i>RAM hệ thống</span><span><i class="v115-dot gpu"></i>GPU NVIDIA</span></div>
+    <div class="v115-chart-shell"><svg id="v115-chart" viewBox="0 0 840 270" role="img" aria-label="Biểu đồ CPU, RAM và GPU thực đo theo thời gian"><text x="420" y="132" class="v115-chart-placeholder" text-anchor="middle">Đang tích lũy mẫu đo…</text></svg></div>
+    <div class="v115-chart-foot"><span id="v115-sample-count">Đang lấy mẫu</span><span>Đơn vị: % · Mỗi mẫu khoảng 1 giây</span></div>
+  </section>
+  <section class="panel v115-process-panel">
+    <div class="panel-head"><div><h2>Tài nguyên ứng dụng</h2><p class="v115-help">Tiến trình Python/Flask đang chạy BehaviorVision</p></div><span class="pill">Ứng dụng</span></div>
+    <div class="v115-process-highlight"><span>CPU tiến trình</span><strong id="v115-process-cpu">—</strong><small>Tỷ lệ trên tổng CPU logic của máy, không phải chỉ số GPU</small></div>
+    <div class="v115-info-list">
+      <div><span>RAM tiến trình (RSS)</span><strong id="rss-inline">—</strong></div>
+      <div><span>Luồng tiến trình</span><strong id="threads-inline">—</strong></div>
+      <div><span>Số CPU logic</span><strong id="v115-cores">—</strong></div>
+      <div><span>Thời gian ứng dụng hoạt động</span><strong id="v115-uptime">—</strong></div>
+      <div><span>PID của Flask</span><strong id="v115-pid">—</strong></div>
+    </div>
+    <p class="v115-help">CPU hệ thống có thể thấp dù GPU cao vì mô hình AI đang tính toán trên GPU. RAM tiến trình chưa bao gồm toàn bộ Ollama.</p>
+  </section>
+</div>
+
+<div class="v115-layout v115-layout-half">
+  <section class="panel">
+    <div class="panel-head"><div><h2>Hàng đợi và Worker</h2><p class="v115-help">Trạng thái tác vụ tại thời điểm hiện tại</p></div><span class="pill" id="queue-policy-pill">FIFO</span></div>
+    <div class="v115-small-stats"><div><span>Đang chờ</span><strong id="queued">—</strong></div><div><span>Đang xử lý</span><strong id="running">—</strong></div><div><span>Worker tối đa</span><strong id="worker-limit">—</strong></div></div>
+    <p class="v115-help">Đây là hàng đợi video thông thường. Các lượt đo A/B được điều phối riêng trong Phòng thí nghiệm.</p>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2>Ổ đĩa và truyền dữ liệu</h2><p class="v115-help">Tốc độ I/O tức thời của toàn hệ thống</p></div><span class="pill">LIVE I/O</span></div>
+    <div class="v115-info-list">
+      <div><span>Đọc ổ đĩa</span><strong id="v115-disk-read">—</strong></div>
+      <div><span>Ghi ổ đĩa</span><strong id="v115-disk-write">—</strong></div>
+      <div><span>Nhận dữ liệu mạng</span><strong id="v115-net-recv">—</strong></div>
+      <div><span>Gửi dữ liệu mạng</span><strong id="v115-net-send">—</strong></div>
+      <div><span>Ổ đĩa chứa video còn trống</span><strong id="v94-disk-free">—</strong></div>
+    </div>
+  </section>
+</div>
+
+<div class="v115-layout v115-layout-half">
+  <section class="panel">
+    <div class="panel-head"><div><h2>Camera và ghi hình</h2><p class="v115-help">Số liệu từ bộ ghi hình trực tiếp</p></div><span class="pill" id="v94-recording-state">—</span></div>
+    <div class="v115-info-list">
+      <div><span>Khung hình đã ghi</span><strong id="v94-recording-frames">—</strong></div>
+      <div><span>Khung hình bị bỏ</span><strong id="v94-recording-drops">—</strong></div>
+      <div><span>Camera</span><strong id="v115-camera-state">—</strong></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2>Trạng thái Gemini API</h2><p class="v115-help">Trạng thái kết nối dịch vụ, không phải phép đo hiệu năng AI</p></div><span class="pill" id="provider-badge">—</span></div>
+    <div class="v115-info-list">
+      <div><span>Mô hình Gemini</span><strong id="provider-model">—</strong></div>
+      <div><span>Số yêu cầu</span><strong id="provider-calls">—</strong></div>
+      <div><span>Trạng thái</span><strong id="provider-status">—</strong></div>
+    </div>
+    <p class="v115-help" id="provider-error">—</p>
+  </section>
+</div>
+<section class="panel vh-panel" id="video-metrics-history">
+  <div class="vh-head">
+    <div><h2>Lịch sử hiệu năng video</h2><p class="v115-help">Xem lại số đo đã lưu từ những phiên phân tích trước, không chạy lại AI.</p></div>
+    <a id="vh-csv" href="#" class="btn secondary" hidden>Tải dữ liệu đo CSV</a>
+  </div>
+  <div class="vh-select-row">
+    <select id="vh-session" aria-label="Chọn video đã phân tích"><option>Đang tải lịch sử…</option></select>
+    <button id="vh-refresh" type="button">Làm mới</button>
+  </div>
+  <strong id="vh-title"></strong>
+  <div id="vh-summary" class="vh-summary"></div>
+  <div class="vh-control"><span id="vh-state" class="v115-help">Đang đọc số đo…</span>
+    <select id="vh-metric" aria-label="Chỉ số biểu đồ lịch sử">
+      <option value="machine_cpu_pct">CPU toàn máy (%)</option>
+      <option value="machine_ram_pct">RAM toàn máy (%)</option>
+      <option value="gpu_pct_device">GPU toàn máy (%)</option>
+      <option value="vram_used_mb_device">VRAM GPU (MB)</option>
+      <option value="flask_cpu_pct_onecore">CPU Flask (% một lõi)</option>
+      <option value="flask_rss_mb">RAM Flask (MB)</option>
+      <option value="ollama_cpu_pct_onecore">CPU Ollama (% một lõi)</option>
+      <option value="ollama_rss_mb">RAM Ollama (MB)</option>
+    </select>
+  </div>
+  <div class="vh-chart-shell"><svg id="vh-chart" viewBox="0 0 900 238" role="img" aria-label="Đồ thị hiệu năng của video đã lưu"></svg></div>
+</section>
+
+<div class="v115-footer"><span>Chỉ số ghi “—” nghĩa là chưa có số đo. Dữ liệu CPU/RAM/GPU toàn máy có thể gồm cả ứng dụng khác.</span><a href="/os-lab" class="btn secondary">Mở Phòng thí nghiệm hiệu năng</a></div>
+{% endblock %}

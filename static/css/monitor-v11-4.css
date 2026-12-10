@@ -1,0 +1,10 @@
+/* BehaviorVision V11.4: System Monitor = live telemetry only. */
+.v114-monitor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v114-live-marker{display:inline-flex;align-items:center;gap:8px;color:var(--text-muted,#8ca6b6);font-size:.84rem;font-weight:500}
+.v114-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecda5;box-shadow:0 0 0 4px rgba(46,205,165,.10)}
+.v114-telemetry-hint{margin:8px 0 15px;color:var(--text-muted,#8aa5b6);font-size:.78rem;line-height:1.55}
+.v114-process-note{margin-top:6px;font-size:.82rem;color:var(--text-muted,#a6bdcb)}
+.v114-process-note strong{color:inherit}
+.v114-monitor-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:18px 0 12px;color:var(--text-muted,#a1baca);font-size:.88rem}
+.v114-monitor-footer .btn{white-space:normal;text-align:center}
+@media(max-width:680px){.v114-monitor-footer{align-items:stretch}.v114-monitor-footer .btn{width:100%}}

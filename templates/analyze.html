@@ -1,0 +1,85 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading compact-title"><h1>Phân tích video</h1></div>
+<div class="video-grid command-grid">
+  <section class="panel source-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Chọn video</h2>
+      </div>
+
+    </div>
+
+    <label class="upload-zone premium-upload" id="drop-zone">
+      <input type="file" id="video-file" accept="video/*" hidden/>
+      <span class="upload-icon">⇧</span>
+      <strong>Chọn hoặc kéo video vào đây</strong>
+      <small>MP4 · MOV · AVI · WEBM · MKV · M4V</small>
+    </label>
+
+    <div class="video-info" id="video-info">Chưa chọn video.</div>
+    <video controls playsinline class="video-preview hidden" id="video-preview" preload="metadata"></video>
+
+    {% include 'autopilot_panel.html' %}
+
+    <div class="v10-engine-panel">
+      <div><strong>Bộ máy AI</strong></div>
+      <select id="video-engine" class="engine-select" aria-label="Chọn AI phân tích video">
+        <option value="ollama">Local AI · Qwen3-VL (Ollama)</option>
+        <option value="gemini">Gemini API</option>
+      </select>
+      <span class="v10-engine-health" id="video-engine-health">Đang kiểm tra kết nối…</span>
+    </div>
+    <div class="action-bar action-stack">
+      <button class="btn primary" id="upload-btn">Tải video lên</button>
+      <button class="btn secondary" id="analyze-btn" disabled>Phân tích bằng AI</button>
+    </div>
+
+    <div id="upload-status" class="status-text" role="status" aria-live="polite">Chưa có tác vụ.</div>
+    <div id="video-dispatch-banner" class="bv-auto-task-note" hidden></div>
+    <div id="analysis-progress" class="analysis-progress" role="status" aria-live="polite" hidden>
+      <div class="analysis-progress-top"><span class="processing-spark" aria-hidden="true"></span><span id="analysis-progress-label">AI đang xử lý yêu cầu</span><span class="processing-tag">Đang thực hiện</span></div>
+      <div class="analysis-progress-track" aria-hidden="true"><div class="analysis-progress-running"></div></div>
+    </div>
+  </section>
+
+  <section class="panel result-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Kết quả phân tích</h2>
+      </div>
+      <span class="pill" id="analysis-state">Chưa phân tích</span>
+    </div>
+
+    <div class="stats three mission-stats compact">
+      <div class="stat accent-cyan"><span>Sự kiện</span><strong id="video-events-count">—</strong><small>được nhận diện</small></div>
+      <div class="stat accent-amber"><span>Cần xem lại</span><strong id="video-review-count">—</strong><small>ngữ cảnh nên kiểm tra</small></div>
+      <div class="stat accent-violet"><span>Thời lượng</span><strong id="video-duration">—</strong><small>video gốc</small></div>
+    </div>
+
+    <div class="analysis-summary hero-summary" id="video-summary">Kết quả tóm tắt sẽ xuất hiện sau khi AI hoàn thành.</div>
+
+    <div class="section-title-row"><h3>Thống kê nhóm hành vi</h3></div>
+    <div class="category-bars" id="video-categories"><div class="empty-state">Chưa có thống kê.</div></div>
+
+    <div class="section-title-row"><h3>Timeline hành vi</h3><a id="video-export" class="tiny-link hidden" href="#">Xuất JSON ↗</a></div>
+    <div id="video-timeline" class="timeline-track enriched-track"><div class="empty-state">Chưa có timeline.</div></div>
+
+    <div class="section-title-row"><h3>Danh sách sự kiện</h3></div>
+    <div class="events-list event-feed" id="video-events"><div class="empty-state">Chưa có sự kiện.</div></div>
+
+    <div class="v10-comparison" id="video-comparison" hidden>
+      <h3>Đối chiếu kết quả hai bộ máy AI</h3>
+      <div id="video-comparison-body">Chọn AI còn lại và phân tích đối chiếu.</div>
+      <button class="btn secondary" type="button" id="video-compare-btn">Phân tích lại bằng AI còn lại</button>
+    </div>
+    <div class="assistant-panel ai-query-panel">
+      <h3>Hỏi về video</h3>
+      <label class="v10-inline-select">Trả lời bằng
+        <select id="video-ask-engine" class="engine-select" aria-label="AI trả lời câu hỏi video"><option value="ollama">Ollama Local</option><option value="gemini">Gemini API</option></select>
+      </label>
+      <div class="chat-form"><input id="video-question" maxlength="700" placeholder="Đặt câu hỏi về video..."/><button class="btn secondary" id="video-ask">Gửi</button></div>
+      <div id="video-answer" class="answer-box hidden"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
