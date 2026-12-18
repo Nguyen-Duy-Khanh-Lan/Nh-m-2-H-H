@@ -48,3 +48,6 @@ recordings/
 # Khong commit goi nen / du lieu ca nhan
 *.rar
 *.zip
+
+# Khoa tien trinh cuc bo
+.behaviorvision.instance.lock

@@ -53,7 +53,13 @@
    .\.venv\Scripts\python.exe check_v10.py
    ```
 
-   Đây là kiểm tra thư viện/trạng thái dịch vụ, không phải kiểm thử chất lượng nhận diện AI.
+   Trước khi kiểm tra dịch vụ, có thể chạy kiểm tra các module Python, template và CSS/JS được tham chiếu:
+
+   ```powershell
+   .\.venv\Scripts\python.exe check_source.py
+   ```
+
+   Hai tệp `install_windows.bat` và `run_v11.bat` tự chạy kiểm tra mã nguồn này. Nếu thiếu tệp, cần khôi phục tệp được báo từ bản ZIP đầy đủ hoặc GitHub. Kiểm tra không gọi AI, không mở camera và không thay đổi cơ sở dữ liệu.
 
 5. Chạy website:
 
@@ -68,14 +74,16 @@
 6. Khi cần chạy kiểm thử mã nguồn:
 
    ```powershell
-   .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+   .\.venv\Scripts\python.exe -m pip install pytest
+   .\.venv\Scripts\python.exe -m pytest -q
    ```
 
 ## Ghi chú về bản gốc và kiểm tra
 
-Trong RAR của nhóm, `app.py` sử dụng `video_metric_history.py` nhưng file đó **không có trong RAR**. Gói sạch đã **bổ sung riêng module này** dựa vào API và bài kiểm thử có sẵn trong chính RAR để trang xem lịch sử hiệu năng có thể hoạt động. Đây là thay đổi chức năng duy nhất nhằm sửa phần thiếu của gói gốc; các file Python/JavaScript khác vẫn giữ nguyên nội dung.
-
-Đã chạy bộ kiểm thử tự động trên bản sạch: **179 đạt, 19 bỏ qua**. Một số kiểm thử tích hợp bị bỏ qua do giới hạn môi trường, nên vẫn cần chạy thử Gemini/Ollama/camera trên máy thành viên.
+- Khôi phục `video_service.py` từ bản V11.1 OnDinh Full. Module cung cấp `probe_video()` để đọc thuộc tính video khi tải lên. Bản ZIP GitHub Clean trước đây thiếu tệp này nên Flask không thể khởi động.
+- Giữ nguyên module `video_metric_history.py` đã bổ sung ở bản GitHub Clean để hỗ trợ lịch sử hiệu năng.
+- Bổ sung `check_source.py` và kiểm thử phát hiện tệp nguồn bị thiếu. Điều chỉnh bài kiểm thử Flask để chờ worker ghi xong số liệu trước khi thử xóa phiên. Không thay đổi các tính năng phân tích AI, thiết kế giao diện hay cơ chế điều phối.
+- Đã kiểm tra bản đóng gói theo danh sách tệp Git: 200 kiểm thử đạt và 9 kiểm tra con đạt trong môi trường Linux/Python 3.12 có đầy đủ thư viện. Khởi động Flask tại cổng 5006, truy cập 5 trang chính và tải video thử đều thành công. Máy Windows cần kiểm tra camera, Gemini và Ollama thật theo cấu hình riêng. Bộ kiểm thử không xác nhận chất lượng suy luận thực tế.
 
 ## Lưu ý bảo mật và giới hạn
 

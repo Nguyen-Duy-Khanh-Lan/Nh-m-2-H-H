@@ -72,6 +72,12 @@ class FlaskTest(unittest.TestCase):
         self.assertEqual(verify.status_code,200)
         self.assertTrue(self.client.get(f'/api/session/{sid}').get_json()['session']['analysis']['events'][0]['verified'])
         self.assertEqual(self.client.get('/api/system/report.csv').status_code,200)
+        # The result may be saved before the worker finishes writing telemetry.
+        # Deletion is intentionally rejected while the worker is still active.
+        deadline = time.monotonic() + 5
+        while sid in self.appmod.scheduler.snapshot()['running_ids'] and time.monotonic() < deadline:
+            time.sleep(.02)
+        self.assertNotIn(sid, self.appmod.scheduler.snapshot()['running_ids'])
         self.assertEqual(self.client.delete(f'/api/session/{sid}').status_code,200)
         self.assertEqual(self.client.get(f'/api/session/{sid}').status_code,404)
     def test_review_center_reads_only_persisted_alerts(self):

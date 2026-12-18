@@ -13,6 +13,9 @@ if exist ".venv\Scripts\python.exe" (
     )
   )
 )
+echo Kiem tra day du ma nguon...
+".venv\Scripts\python.exe" check_source.py
+if errorlevel 1 goto fail
 echo [2/3] Cai thu vien...
 .venv\Scripts\python.exe -m pip install --upgrade pip
 if errorlevel 1 goto fail
